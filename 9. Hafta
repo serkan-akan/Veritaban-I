@@ -1,0 +1,40 @@
+Veri Manipülasyonu ve Dönüşümleri
+Veri manipülasyonu ve dönüşümleri, SQL'de verilerin formatını değiştirmek ve farklı veri tipleri arasında dönüşüm yapmak için kullanılır. Bu, verilerin daha uygun bir formatta saklanmasını ve işlenmesini sağlar.
+
+CAST ve CONVERT Fonksiyonları
+CAST: Bir veri tipini başka bir veri tipine dönüştürmek için kullanılır.
+CONVERT: Bir veri tipini başka bir veri tipine dönüştürmek için kullanılır, ancak daha fazla format seçeneği sunar.
+Veri Tipi Dönüşümleri
+CAST ve CONVERT fonksiyonları, sayısal verileri metin verilerine, tarih verilerini sayısal verilere ve benzeri dönüşümleri gerçekleştirmek için kullanılır.
+Örnekler
+CAST Kullanımı
+SELECT OgrenciAdi, CAST(NotOrtalamasi AS VARCHAR) AS NotOrtalamasiMetin
+FROM Ogrenciler;
+CONVERT Kullanımı
+SELECT OgrenciAdi, CONVERT(VARCHAR, DogumTarihi, 103) AS DogumTarihiMetin
+FROM Ogrenciler;
+Sayısal Veriyi Metne Dönüştürme
+SELECT OgrenciAdi, CAST(NotOrtalamasi AS VARCHAR) AS NotOrtalamasiMetin
+FROM Ogrenciler;
+Metin Veriyi Sayısal Veriye Dönüştürme
+SELECT OgrenciAdi, CAST(NotOrtalamasiMetin AS DECIMAL(5,2)) AS NotOrtalamasi
+FROM Ogrenciler
+WHERE NotOrtalamasiMetin IS NOT NULL;
+Tarih Verisini Metne Dönüştürme
+SELECT OgrenciAdi, CONVERT(VARCHAR, DogumTarihi, 103) AS DogumTarihiMetin
+FROM Ogrenciler;
+Metin Veriyi Tarih Verisine Dönüştürme
+SELECT OgrenciAdi, CONVERT(DATETIME, DogumTarihiMetin, 103) AS DogumTarihi
+FROM Ogrenciler
+WHERE DogumTarihiMetin IS NOT NULL;
+Detaylı Ders Notları
+CAST ve CONVERT Fonksiyonlarının Temelleri:
+
+CAST: Bir veri tipini başka bir veri tipine dönüştürmek için kullanılır. Örneğin, sayısal bir değeri metin olarak göstermek için kullanılır.
+CONVERT: Bir veri tipini başka bir veri tipine dönüştürmek için kullanılır ve daha fazla format seçeneği sunar. Örneğin, tarih formatlarını değiştirmek için kullanılır.
+Veri Tipi Dönüşümleri:
+
+Sayısal veriyi metne dönüştürmek için CAST veya CONVERT kullanılır.
+Metin veriyi sayısal veriye dönüştürmek için CAST veya CONVERT kullanılır.
+Tarih verisini metne dönüştürmek için CONVERT kullanılır.
+Metin veriyi tarih verisine dönüştürmek için CONVERT kullanılır.

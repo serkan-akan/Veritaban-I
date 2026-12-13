@@ -1,0 +1,41 @@
+Giriş ve Temel SQL 
+Veritabanı Nedir?
+
+Veritabanı, verilerin düzenli bir şekilde saklandığı ve yönetildiği bir sistemdir. Veritabanları, büyük miktarda veriyi depolamak, erişmek ve yönetmek için kullanılır.
+Veritabanları, verilerin hızlı ve güvenli bir şekilde erişilmesini sağlar ve veri bütünlüğünü korur.
+Veritabanı Yönetim Sistemleri (DBMS)
+
+DBMS, veritabanlarını oluşturmak, yönetmek ve manipüle etmek için kullanılan yazılım sistemleridir.
+DBMS, veri tanımlama, veri güncelleme, veri silme ve veri sorgulama gibi işlemleri gerçekleştirir.
+Popüler DBMS örnekleri: MySQL, PostgreSQL, Oracle, Microsoft SQL Server.
+Veritabanı Türleri
+
+İlişkisel Veritabanları: Veriler tablolar halinde saklanır ve tablolar arasındaki ilişkiler anahtarlar aracılığıyla tanımlanır. Örnek: MySQL, PostgreSQL.
+NoSQL Veritabanları: Geleneksel tablo yapısını kullanmayan, esnek veri modellerine sahip veritabanlarıdır. Örnek: MongoDB, Cassandra.
+Dağıtık Veritabanları: Verilerin birden fazla fiziksel konumda saklandığı veritabanlarıdır. Örnek: Google Spanner, Amazon DynamoDB.
+Temel SQL Komutları
+SELECT Komutu
+
+Veritabanından veri seçmek için kullanılır.
+Örnek:
+' '''SELECT * FROM ogrenciler;
+INSERT Komutu''' '
+
+Veritabanına yeni veri eklemek için kullanılır.
+Örnek:
+INSERT INTO ogrenciler (isim, yas) VALUES ('Ali', 20);
+UPDATE Komutu
+
+Veritabanındaki mevcut veriyi güncellemek için kullanılır.
+Örnek:
+UPDATE ogrenciler SET yas = 21 WHERE isim = 'Ali';
+DELETE Komutu
+
+Veritabanından veri silmek için kullanılır.
+Örnek:
+DELETE FROM ogrenciler WHERE isim = 'Ali';
+Okuma Materyalleri
+SQL Temelleri
+Ödevler
+Basit SELECT sorguları yazın.
+Veritabanı türlerini araştırın ve örnekler bulun.

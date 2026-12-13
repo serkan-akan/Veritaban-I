@@ -1,0 +1,74 @@
+Gruplama ve Toplama Fonksiyonları
+Gruplama ve toplama fonksiyonları, SQL'de verileri belirli kriterlere göre gruplandırarak özet bilgi elde etmenizi sağlar. Bu fonksiyonlar, büyük veri kümeleri üzerinde analiz yaparken oldukça kullanışlıdır.
+
+GRUPLA ve Şartı'ya Sahip Olmak
+GROUP BY: Verileri belirli bir veya birden fazla sütuna göre gruplandırır.
+HAVING: GROUP BY ile gruplandırılmış veriler üzerinde koşul belirlemek için kullanılır.
+Toplama Fonksiyonları
+COUNT: Belirli bir sütundaki satır sayısını döndürür.
+SUM: Belirli bir sütundaki değerlerin toplamını döndürür.
+AVG: Belirli bir sütundaki değerlerin ortalamasını döndürür.
+MAX: Belirli bir sütundaki en büyük değeri döndürür.
+MIN: Belirli bir sütundaki en küçük değeri döndürür.
+Örnekler
+GROUP BY Kullanımı
+SELECT BolumID, COUNT(OgrenciID) AS OgrenciSayisi
+FROM Ogrenciler
+GROUP BY BolumID;
+HAVING Kullanımı
+SELECT BolumID, COUNT(OgrenciID) AS OgrenciSayisi
+FROM Ogrenciler
+GROUP BY BolumID
+HAVING COUNT(OgrenciID) > 50;
+COUNT Fonksiyonu
+SELECT COUNT(*) AS ToplamOgrenci
+FROM Ogrenciler;
+SUM Fonksiyonu
+SELECT BolumID, SUM(NotOrtalamasi) AS ToplamNotOrtalamasi
+FROM Ogrenciler
+GROUP BY BolumID;
+AVG Fonksiyonu
+SELECT BolumID, AVG(NotOrtalamasi) AS OrtalamaNot
+FROM Ogrenciler
+GROUP BY BolumID;
+MAX Fonksiyonu
+SELECT BolumID, MAX(NotOrtalamasi) AS EnYuksekNot
+FROM Ogrenciler
+GROUP BY BolumID;
+MIN Fonksiyonu
+SELECT BolumID, MIN(NotOrtalamasi) AS EnDusukNot
+FROM Ogrenciler
+GROUP BY BolumID;
+Detaylı Ders Notları
+Gruplama ve Toplama Fonksiyonlarının Temelleri:
+
+GROUP BY: Verileri belirli sütunlara göre gruplandırır. Örneğin, bölüm bazında öğrenci sayısını bulmak için kullanılır.
+HAVING: GROUP BY ile gruplandırılmış veriler üzerinde koşul belirlemek için kullanılır. Örneğin, belirli bir sayının üzerinde öğrencisi olan bölümleri bulmak için kullanılır.
+COUNT Fonksiyonu:
+
+COUNT, belirli bir sütundaki satır sayısını döndürür. Tüm satırları saymak için COUNT(*) kullanılır.
+Örnek:
+SELECT COUNT(*) AS ToplamOgrenci
+FROM Ogrenciler;
+SUM Fonksiyonu:
+
+SUM, belirli bir sütundaki değerlerin toplamını döndürür. Örneğin, bölüm bazında toplam not ortalamasını bulmak için kullanılır.
+Örnek:
+SELECT BolumID, SUM(NotOrtalamasi) AS ToplamNotOrtalamasi
+FROM Ogrenciler
+GROUP BY BolumID;
+AVG Fonksiyonu:
+
+AVG, belirli bir sütundaki değerlerin ortalamasını döndürür. Örneğin, bölüm bazında ortalama notu bulmak için kullanılır.
+Örnek:
+SELECT BolumID, AVG(NotOrtalamasi) AS OrtalamaNot
+FROM Ogrenciler
+GROUP BY BolumID;
+MAX ve MIN Fonksiyonları:
+
+MAX, belirli bir sütundaki en büyük değeri döndürür. Örneğin, bölüm bazında en yüksek notu bulmak için kullanılır.
+MIN, belirli bir sütundaki en küçük değeri döndürür. Örneğin, bölüm bazında en düşük notu bulmak için kullanılır.
+Örnek:
+SELECT BolumID, MAX(NotOrtalamasi) AS EnYuksekNot
+FROM Ogrenciler
+GROUP BY BolumID;

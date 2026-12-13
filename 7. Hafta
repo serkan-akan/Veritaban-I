@@ -1,0 +1,44 @@
+Alt Sorgular Nedir?
+Alt sorgular, bir SQL ifadesinin içinde yer alan ve bağımsız olarak çalıştırılabilen sorgulardır. Ana sorguya veri sağlamak için kullanılırlar.
+
+IN, EXISTS, HERHANGİ BİR VE TÜM Kullanımı
+IN: Bir değerin belirli bir alt sorgu tarafından döndürülen bir dizi değerde olup olmadığını kontrol eder.
+EXISTS: Alt sorgunun herhangi bir satır döndürüp döndürmediğini kontrol eder.
+ANY: Alt sorgu tarafından döndürülen herhangi bir değere karşılık gelen bir koşulu kontrol eder.
+ALL: Alt sorgu tarafından döndürülen tüm değerlere karşılık gelen bir koşulu kontrol eder.
+Örnekler
+IN Kullanımı
+SELECT * FROM Ogrenciler
+WHERE BolumID IN (SELECT BolumID FROM Bolumler WHERE Fakulte = 'Mühendislik');
+EXISTS Kullanımı
+SELECT OgrenciAdi
+FROM Ogrenciler o
+WHERE EXISTS (SELECT 1 FROM Dersler d WHERE d.OgrenciID = o.OgrenciID);
+ANY Kullanımı
+SELECT OgrenciAdi
+FROM Ogrenciler
+WHERE NotOrtalamasi > ANY (SELECT NotOrtalamasi FROM Ogrenciler WHERE BolumID = 1);
+ALL Kullanımı
+SELECT OgrenciAdi
+FROM Ogrenciler
+WHERE NotOrtalamasi > ALL (SELECT NotOrtalamasi FROM Ogrenciler WHERE BolumID = 2);
+Detaylı Ders Notları
+Alt Sorguların Temelleri:
+
+Alt sorgular, ana sorgunun WHERE, FROM veya SELECT kısmında yer alabilir.
+Alt sorgular, tek bir değer döndürebilir (skalar alt sorgular) veya birden fazla değer döndürebilir (tablo alt sorgular).
+Korelasyonlu Alt Sorgular:
+
+Korelasyonlu alt sorgular, ana sorgudaki her satır için ayrı ayrı çalıştırılır.
+Örnek:
+SELECT OgrenciAdi
+FROM Ogrenciler o
+WHERE EXISTS (SELECT 1 FROM Dersler d WHERE d.OgrenciID = o.OgrenciID);
+IN ve EXISTS Karşılaştırması:
+
+IN, belirli bir alt sorgu tarafından döndürülen bir dizi değerde olup olmadığını kontrol eder.
+EXISTS, alt sorgunun herhangi bir satır döndürüp döndürmediğini kontrol eder.
+ANY ve ALL Kullanımı:
+
+ANY, alt sorgu tarafından döndürülen herhangi bir değere karşılık gelen bir koşulu kontrol eder.
+ALL, alt sorgu tarafından döndürülen tüm değerlere karşılık gelen bir koşulu kontrol eder.

@@ -1,0 +1,66 @@
+Görünümler (Views)
+Görünümler, SQL'de sanal tablolar oluşturmanızı sağlar. Bu tablolar, bir sorgunun sonucunu temsil eder ve veritabanı üzerinde daha karmaşık sorgular yazmanızı kolaylaştırır.
+
+Görünümler Nedir?
+Görünümler, bir veya daha fazla tablodan veri çekerek sanal tablolar oluşturur. Bu sanal tablolar, veritabanı üzerinde daha güvenli ve yönetilebilir bir yapı sağlar. Görünümler, veritabanındaki verileri değiştirmeden, sadece görüntüleme amacıyla kullanılır.
+
+Görünümler Oluşturma ve Kullanma
+Görünümler, CREATE VIEW ifadesi ile oluşturulur ve SELECT ifadesi ile kullanılır. Görünümler, karmaşık sorguları basitleştirir ve tekrar kullanılabilir hale getirir.
+
+Örnekler
+Görünüm Oluşturma
+CREATE VIEW OgrenciNotlari AS
+SELECT OgrenciAdi, BolumID, NotOrtalamasi
+FROM Ogrenciler;
+Bu sorgu, Ogrenciler tablosundan OgrenciAdi, BolumID ve NotOrtalamasi sütunlarını seçerek OgrenciNotlari adında bir görünüm oluşturur.
+
+Görünüm Kullanma
+SELECT * FROM OgrenciNotlari
+WHERE NotOrtalamasi > 80;
+Bu sorgu, OgrenciNotlari görünümünden not ortalaması 80'den büyük olan öğrencileri seçer.
+
+Detaylı Ders Notları
+Görünümler Nedir?
+
+Görünümler, SQL'de sanal tablolar oluşturur.
+Bir veya daha fazla tablodan veri çekerek sanal tablolar oluşturur.
+Veritabanındaki verileri değiştirmeden, sadece görüntüleme amacıyla kullanılır.
+Görünümler Oluşturma
+
+Görünümler, CREATE VIEW ifadesi ile oluşturulur.
+Örnek:
+CREATE VIEW OgrenciNotlari AS
+SELECT OgrenciAdi, BolumID, NotOrtalamasi
+FROM Ogrenciler;
+Görünümler Kullanma
+
+Görünümler, SELECT ifadesi ile kullanılır.
+Örnek:
+SELECT * FROM OgrenciNotlari
+WHERE NotOrtalamasi > 80;
+Görünümlerin Avantajları
+
+Karmaşık sorguları basitleştirir.
+Tekrar kullanılabilir hale getirir.
+Veritabanı güvenliğini artırır.
+Veritabanı yönetimini kolaylaştırır.
+Görünümler ile İlgili Örnekler
+
+Örnek 1: Öğrencilerin not ortalamalarını ve bölümlerini gösteren bir görünüm oluşturma.
+
+CREATE VIEW OgrenciNotlari AS
+SELECT OgrenciAdi, BolumID, NotOrtalamasi
+FROM Ogrenciler;
+Örnek 2: Not ortalaması 80'den büyük olan öğrencileri seçme.
+
+SELECT * FROM OgrenciNotlari
+WHERE NotOrtalamasi > 80;
+Örnek 3: Belirli bir bölümdeki öğrencileri gösteren bir görünüm oluşturma.
+
+CREATE VIEW BolumOgrencileri AS
+SELECT OgrenciAdi, NotOrtalamasi
+FROM Ogrenciler
+WHERE BolumID = 1;
+Örnek 4: Belirli bir bölümdeki öğrencilerin not ortalamalarını gösterme.
+
+SELECT * FROM BolumOgrencileri;

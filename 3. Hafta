@@ -1,0 +1,52 @@
+Veri Ekleme (INSERT)
+Konular
+1. INSERT INTO Komutu
+INSERT INTO komutu, veritabanına yeni veri eklemek için kullanılır. Temel sözdizimi:
+INSERT INTO tablo_adi (sütun1, sütun2, ...) VALUES (değer1, değer2, ...);
+Örnek:
+INSERT INTO ogrenciler (isim, yas, bolum) VALUES ('Ali', 20, 'Bilgisayar Mühendisliği');
+Açıklama: ogrenciler tablosuna yeni bir öğrenci ekler. Öğrencinin adı "Ali", yaşı 20 ve bölümü "Bilgisayar Mühendisliği"dir.
+2. Çoklu Satır Ekleme
+Çoklu satır ekleme, birden fazla satırı tek bir INSERT INTO komutuyla eklemek için kullanılır. Temel sözdizimi:
+INSERT INTO tablo_adi (sütun1, sütun2, ...) VALUES 
+(değer1, değer2, ...),
+(değer3, değer4, ...),
+...;
+Örnek:
+INSERT INTO ogrenciler (isim, yas, bolum) VALUES 
+('Ayşe', 22, 'Elektrik Mühendisliği'),
+('Mehmet', 21, 'Makine Mühendisliği'),
+('Fatma', 23, 'İnşaat Mühendisliği');
+Açıklama: ogrenciler tablosuna üç yeni öğrenci ekler. Öğrencilerin isimleri, yaşları ve bölümleri belirtilmiştir.
+Ekstra Örnekler
+Tek Bir Satır Ekleme 
+
+Örnek:
+INSERT INTO kitaplar (kitap_adi, yazar, yayin_yili) VALUES ('1984', 'George Orwell', 1949);
+Açıklama: kitaplar tablosuna yeni bir kitap ekler. Kitabın adı "1984", yazarı "George Orwell" ve yayın yılı 1949'dur.
+Çoklu Satır Ekleme
+
+Örnek:
+INSERT INTO kitaplar (kitap_adi, yazar, yayin_yili) VALUES 
+('Hayvan Çiftliği', 'George Orwell', 1945),
+('Suç ve Ceza', 'Fyodor Dostoyevski', 1866),
+('Savaş ve Barış', 'Lev Tolstoy', 1869);
+Açıklama: kitaplar tablosuna üç yeni kitap ekler. Kitapların adları, yazarları ve yayın yılları belirtilmiştir.
+Eksik Sütunlarla Veri Ekleme
+
+Örnek:
+INSERT INTO ogrenciler (isim, yas) VALUES ('Zeynep', 19);
+Açıklama: ogrenciler tablosuna yeni bir öğrenci ekler. Öğrencinin adı "Zeynep" ve yaşı 19'dur. bolum sütunu belirtilmemiştir, bu nedenle varsayılan değer kullanılır.
+Varsayılan Değerlerle Veri Ekleme
+
+Örnek:
+INSERT INTO ogrenciler (isim) VALUES ('Ahmet');
+Açıklama: ogrenciler tablosuna yeni bir öğrenci ekler. Öğrencinin adı "Ahmet"tir. yas ve bolum sütunları belirtilmemiştir, bu nedenle varsayılan değerler kullanılır.
+Okuma Materyalleri
+INSERT Komutu
+Ödevler
+Farklı tablolara veri ekleme sorguları yazın.
+Örnek: INSERT INTO ogrenciler (isim, yas, bolum) VALUES ('Ali', 20, 'Bilgisayar Mühendisliği');
+Örnek: INSERT INTO kitaplar (kitap_adi, yazar, yayin_yili) VALUES ('1984', 'George Orwell', 1949);
+Örnek: INSERT INTO ogrenciler (isim, yas) VALUES ('Zeynep', 19);
+Örnek: INSERT INTO ogrenciler (isim) VALUES ('Ahmet');

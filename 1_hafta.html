@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ders Notları</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            color: #333;
+            text-align: center;
+        }
+
+        p, ul, pre {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            background: #fff;
+            margin: 5px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        pre {
+            background: #eee;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+
+        code {
+            color: #d14;
+            background-color: #f9f2f4;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        /* Medya sorguları */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            ul li {
+                padding: 8px;
+            }
+
+            pre {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Giriş ve Temel SQL</h1>
+    <h2>Veritabanı Nedir?</h2>
+    <p>Veritabanı, verilerin düzenli bir şekilde saklandığı ve yönetildiği bir sistemdir. Veritabanları, büyük miktarda veriyi depolamak, erişmek ve yönetmek için kullanılır. Veritabanları, verilerin hızlı ve güvenli bir şekilde erişilmesini sağlar ve veri bütünlüğünü korur.</p>
+    <h2>Veritabanı Yönetim Sistemleri (DBMS)</h2>
+    <p>DBMS, veritabanlarını oluşturmak, yönetmek ve manipüle etmek için kullanılan yazılım sistemleridir. DBMS, veri tanımlama, veri güncelleme, veri silme ve veri sorgulama gibi işlemleri gerçekleştirir. Popüler DBMS örnekleri: MySQL, PostgreSQL, Oracle, Microsoft SQL Server.</p>
+    <h2>Veritabanı Türleri</h2>
+    <ul>
+        <li><strong>İlişkisel Veritabanları:</strong> Veriler tablolar halinde saklanır ve tablolar arasındaki ilişkiler anahtarlar aracılığıyla tanımlanır. Örnek: MySQL, PostgreSQL.</li>
+        <li><strong>NoSQL Veritabanları:</strong> Geleneksel tablo yapısını kullanmayan, esnek veri modellerine sahip veritabanlarıdır. Örnek: MongoDB, Cassandra.</li>
+        <li><strong>Dağıtık Veritabanları:</strong> Verilerin birden fazla fiziksel konumda saklandığı veritabanlarıdır. Örnek: Google Spanner, Amazon DynamoDB.</li>
+    </ul>
+    <h2>Temel SQL Komutları</h2>
+    <h3>SELECT Komutu</h3>
+    <p>Veritabanından veri seçmek için kullanılır. Örnek:</p>
+    <pre><code>SELECT * FROM ogrenciler;</code></pre>
+    <h3>INSERT Komutu</h3>
+    <p>Veritabanına yeni veri eklemek için kullanılır. Örnek:</p>
+    <pre><code>INSERT INTO ogrenciler (isim, yas) VALUES ('Ali', 20);</code></pre>
+    <h3>UPDATE Komutu</h3>
+    <p>Veritabanındaki mevcut veriyi güncellemek için kullanılır. Örnek:</p>
+    <pre><code>UPDATE ogrenciler SET yas = 21 WHERE isim = 'Ali';</code></pre>
+    <h3>DELETE Komutu</h3>
+    <p>Veritabanından veri silmek için kullanılır. Örnek:</p>
+    <pre><code>DELETE FROM ogrenciler WHERE isim = 'Ali';</code></pre>
+    <h2>Okuma Materyalleri</h2>
+    <p>SQL Temelleri</p>
+    <h2>Ödevler</h2>
+    <ul>
+        <li>Basit SELECT sorguları yazın.</li>
+        <li>Veritabanı türlerini araştırın ve örnekler bulun.</li>
+    </ul>
+</body>
+</html>

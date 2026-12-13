@@ -1,0 +1,34 @@
+CASE İfadeleri
+CASE ifadeleri, SQL'de bir sütunun değerine göre farklı sonuçlar döndürmek için kullanılır. Bu, koşullu mantık uygulamanıza olanak tanır. Örneğin, bir öğrencinin not ortalamasına göre harf notu vermek isteyebilirsiniz.
+
+Örnek:
+SELECT OgrenciAdi,
+       CASE 
+           WHEN NotOrtalamasi >= 90 THEN 'A'
+           WHEN NotOrtalamasi >= 80 THEN 'B'
+           WHEN NotOrtalamasi >= 70 THEN 'C'
+           ELSE 'D'
+       END AS HarfNotu
+FROM Ogrenciler;
+Bu sorguda, Ogrenciler tablosundaki her öğrenci için NotOrtalamasi sütununa bakıyoruz. Eğer NotOrtalamasi 90 veya daha büyükse, 'A' harf notu veriyoruz. 80 ile 89 arasında ise 'B', 70 ile 79 arasında ise 'C' ve 70'ten düşükse 'D' harf notu veriyoruz.
+
+COALESCE Fonksiyonu
+COALESCE fonksiyonu, bir dizi ifadenin ilk NULL olmayan değerini döndürür. Bu, bir sütunun değeri NULL olduğunda yerine başka bir değer koymak için kullanışlıdır.
+
+Örnek:
+SELECT OgrenciAdi, COALESCE(Telefon, 'Telefon numarası yok') AS Telefon
+FROM Ogrenciler;
+Bu sorguda, Ogrenciler tablosundaki her öğrenci için Telefon sütununa bakıyoruz. Eğer Telefon sütununun değeri NULL ise, 'Telefon numarası yok' ifadesini döndürüyoruz. Eğer NULL değilse, Telefon sütunundaki değeri döndürüyoruz.
+
+NULLIF Fonksiyonu
+NULLIF fonksiyonu, iki ifade eşitse NULL, değilse ilk ifadeyi döndürür. Bu, belirli bir değeri NULL ile değiştirmek için kullanışlıdır.
+
+Örnek:
+SELECT OgrenciAdi, NULLIF(NotOrtalamasi, 0) AS NotOrtalamasi
+FROM Ogrenciler;
+Bu sorguda, Ogrenciler tablosundaki her öğrenci için NotOrtalamasi sütununa bakıyoruz. Eğer NotOrtalamasi 0 ise, NULL döndürüyoruz. Eğer 0 değilse, NotOrtalamasi sütunundaki değeri döndürüyoruz.
+
+Özet
+CASE İfadeleri: Bir sütunun değerine göre farklı sonuçlar döndürür.
+COALESCE: Bir dizi ifadenin ilk NULL olmayan değerini döndürür.
+NULLIF: İki ifade eşitse NULL, değilse ilk ifadeyi döndürür.

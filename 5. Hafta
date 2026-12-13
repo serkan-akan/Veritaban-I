@@ -1,0 +1,65 @@
+Veri Silme (DELETE)
+Konular
+1. DELETE Komutu
+DELETE komutu, veritabanından veri silmek için kullanılır. Bu komut, belirli bir koşulu karşılayan satırları siler. Temel sözdizimi:
+
+DELETE FROM tablo_adi WHERE koşul;
+Örnek:
+DELETE FROM ogrenciler WHERE isim = 'Ali';
+Açıklama: ogrenciler tablosunda ismi "Ali" olan öğrenciyi siler.
+Dikkat: WHERE şartı kullanılmazsa, tablodaki tüm satırlar silinir. Bu nedenle, DELETE komutunu kullanırken WHERE şartını dikkatli bir şekilde belirtmek önemlidir.
+
+2. WHERE Şartı ile Silme
+WHERE şartı, belirli bir koşulu karşılayan verileri silmek için kullanılır. WHERE şartı kullanılmazsa, tablodaki tüm satırlar silinir.
+Örnek:
+DELETE FROM ogrenciler WHERE yas < 18;
+Açıklama: ogrenciler tablosunda yaşı 18'den küçük olan tüm öğrencileri siler.
+Ekstra Örnekler
+Tek Bir Satırı Silme
+
+Örnek:
+DELETE FROM kitaplar WHERE kitap_adi = '1984';
+Açıklama: kitaplar tablosunda adı "1984" olan kitabı siler.
+Birden Fazla Şart ile Silme
+
+Örnek:
+DELETE FROM ogrenciler WHERE bolum = 'Makine Mühendisliği' AND yas > 25;
+Açıklama: ogrenciler tablosunda bölümü "Makine Mühendisliği" olan ve yaşı 25'ten büyük olan öğrencileri siler.
+Tüm Satırları Silme
+
+Örnek:
+DELETE FROM ogrenciler;
+Açıklama: ogrenciler tablosundaki tüm öğrencileri siler. Dikkat: WHERE şartı kullanılmadığı için tüm satırlar silinir.
+Belirli Bir Tarihten Önce Kayıt Olanları Silme
+
+Örnek:
+DELETE FROM ogrenciler WHERE kayit_tarihi < '2023-01-01';
+Açıklama: ogrenciler tablosunda 1 Ocak 2023 tarihinden önce kayıt olan tüm öğrencileri siler.
+NULL Değerleri Silme
+
+Örnek:
+DELETE FROM ogrenciler WHERE bolum IS NULL;
+Açıklama: ogrenciler tablosunda bölümü NULL olan tüm öğrencileri siler.
+Alt Sorgu ile Silme
+
+Örnek:
+DELETE FROM ogrenciler WHERE bolum IN (SELECT bolum FROM bolumler WHERE fakulte = 'Mühendislik');
+Açıklama: ogrenciler tablosunda, bolumler tablosunda fakültesi "Mühendislik" olan bölümlerdeki tüm öğrencileri siler.
+Belirli Bir Not Ortalamasının Altındaki Öğrencileri Silme
+
+Örnek:
+DELETE FROM ogrenciler WHERE not_ortalamasi < 2.0;
+Açıklama: ogrenciler tablosunda not ortalaması 2.0'ın altında olan tüm öğrencileri siler.
+Okuma Materyalleri
+DELETE Komutu
+Ödevler
+Farklı kriterlere göre veri silme sorguları yazın.
+Örnek: DELETE FROM ogrenciler WHERE isim = 'Ali';
+Örnek: DELETE FROM ogrenciler WHERE yas < 18;
+Örnek: DELETE FROM kitaplar WHERE kitap_adi = '1984';
+Örnek: DELETE FROM ogrenciler WHERE bolum = 'Makine Mühendisliği' AND yas > 25;
+Örnek: DELETE FROM ogrenciler;
+Örnek: DELETE FROM ogrenciler WHERE kayit_tarihi < '2023-01-01';
+Örnek: DELETE FROM ogrenciler WHERE bolum IS NULL;
+Örnek: DELETE FROM ogrenciler WHERE bolum IN (SELECT bolum FROM bolumler WHERE fakulte = 'Mühendislik');
+Örnek: DELETE FROM ogrenciler WHERE not_ortalamasi < 2.0;

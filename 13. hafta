@@ -1,0 +1,90 @@
+Tetikleyiciler (Triggers)
+Tetikleyiciler, belirli bir olay gerçekleştiğinde otomatik olarak çalışan SQL kod bloklarıdır. Bu tetikleyiciler, veritabanı üzerinde veri bütünlüğünü sağlamak ve otomatik işlemler gerçekleştirmek için kullanılır.
+
+Tetikleyiciler Nedir?
+Tetikleyiciler, veritabanında belirli bir olay (INSERT, UPDATE veya DELETE) gerçekleştiğinde otomatik olarak tetiklenen SQL kod bloklarıdır. Tetikleyiciler, veri bütünlüğünü korumak, loglama yapmak veya otomatik işlemler gerçekleştirmek için kullanılır.
+
+Tetikleyiciler Oluşturma ve Kullanma
+Tetikleyiciler, CREATE TRIGGER ifadesi ile oluşturulur ve belirli bir tablo üzerinde çalışır. Tetikleyiciler, AFTER veya BEFORE gibi zamanlama ifadeleri ile belirli bir olaydan önce veya sonra çalışacak şekilde ayarlanabilir.
+
+Örnekler
+Tetikleyici Oluşturma
+CREATE TRIGGER NotGuncelleme
+ON Ogrenciler
+AFTER UPDATE
+AS
+BEGIN
+    IF UPDATE(NotOrtalamasi)
+    BEGIN
+        PRINT 'Not ortalaması güncellendi.';
+    END;
+END;
+Bu örnekte, Ogrenciler tablosunda bir güncelleme işlemi gerçekleştiğinde çalışan bir tetikleyici oluşturuyoruz. Eğer NotOrtalamasi sütunu güncellenirse, 'Not ortalaması güncellendi.' mesajı yazdırılır.
+
+Tetikleyici Kullanma
+Tetikleyiciler, belirli bir olay gerçekleştiğinde otomatik olarak çalışır. Örneğin, Ogrenciler tablosunda bir güncelleme işlemi yapıldığında yukarıdaki tetikleyici otomatik olarak çalışacaktır.
+
+Detaylı Ders Notları
+Tetikleyiciler Nedir?
+
+Tetikleyiciler, belirli bir olay gerçekleştiğinde otomatik olarak çalışan SQL kod bloklarıdır.
+Veri bütünlüğünü korumak, loglama yapmak veya otomatik işlemler gerçekleştirmek için kullanılır.
+Tetikleyiciler Oluşturma
+
+Tetikleyiciler, CREATE TRIGGER ifadesi ile oluşturulur.
+AFTER veya BEFORE gibi zamanlama ifadeleri ile belirli bir olaydan önce veya sonra çalışacak şekilde ayarlanabilir.
+Örnek:
+CREATE TRIGGER NotGuncelleme
+ON Ogrenciler
+AFTER UPDATE
+AS
+BEGIN
+    IF UPDATE(NotOrtalamasi)
+    BEGIN
+        PRINT 'Not ortalaması güncellendi.';
+    END;
+END;
+Tetikleyiciler Kullanma
+
+Tetikleyiciler, belirli bir olay gerçekleştiğinde otomatik olarak çalışır.
+Örneğin, Ogrenciler tablosunda bir güncelleme işlemi yapıldığında yukarıdaki tetikleyici otomatik olarak çalışacaktır.
+Tetikleyicilerin Avantajları
+
+Veri bütünlüğünü korur.
+Otomatik işlemler gerçekleştirir.
+Loglama ve denetim yapar.
+Veritabanı güvenliğini artırır.
+Tetikleyiciler ile İlgili Örnekler
+
+Örnek 1: Öğrenci not ortalaması güncellendiğinde tetikleyici oluşturma.
+
+CREATE TRIGGER NotGuncelleme
+ON Ogrenciler
+AFTER UPDATE
+AS
+BEGIN
+    IF UPDATE(NotOrtalamasi)
+    BEGIN
+        PRINT 'Not ortalaması güncellendi.';
+    END;
+END;
+Örnek 2: Öğrenci silindiğinde log kaydı oluşturma.
+
+CREATE TRIGGER OgrenciSilmeLog
+ON Ogrenciler
+AFTER DELETE
+AS
+BEGIN
+    INSERT INTO OgrenciLog (OgrenciID, IslemTarihi, Islem)
+    SELECT DELETED.OgrenciID, GETDATE(), 'Silindi'
+    FROM DELETED;
+END;
+Örnek 3: Yeni öğrenci eklendiğinde tetikleyici oluşturma.
+
+CREATE TRIGGER YeniOgrenciEkleme
+ON Ogrenciler
+AFTER INSERT
+AS
+BEGIN
+    PRINT 'Yeni öğrenci eklendi.';
+END;

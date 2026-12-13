@@ -1,0 +1,96 @@
+ JOIN İşlemleri
+Konular
+1. İÇ BİRLEŞİM (INNER JOIN)
+INNER JOIN, iki tablo arasında ortak olan kayıtları birleştirir. Yalnızca her iki tabloda da eşleşen kayıtlar döndürülür.
+Temel Sözdizimi:
+SELECT tablo1.sütun1, tablo2.sütun2, ...
+FROM tablo1
+INNER JOIN tablo2 ON tablo1.ortak_sütun = tablo2.ortak_sütun;
+Örnek:
+SELECT ogrenciler.isim, bolumler.bolum_adi
+FROM ogrenciler
+INNER JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id;
+Açıklama: ogrenciler ve bolumler tablolarını bolum_id sütunu üzerinden birleştirir ve her iki tabloda da eşleşen kayıtları döndürür.
+2. SOL KATILIM (LEFT JOIN)
+LEFT JOIN (veya LEFT OUTER JOIN), sol tablodaki tüm kayıtları ve sağ tablodaki eşleşen kayıtları döndürür. Sağ tabloda eşleşmeyen kayıtlar için NULL değerler döndürülür.
+Temel Sözdizimi:
+SELECT tablo1.sütun1, tablo2.sütun2, ...
+FROM tablo1
+LEFT JOIN tablo2 ON tablo1.ortak_sütun = tablo2.ortak_sütun;
+Örnek:
+SELECT ogrenciler.isim, bolumler.bolum_adi
+FROM ogrenciler
+LEFT JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id;
+Açıklama: ogrenciler tablosundaki tüm kayıtları ve bolumler tablosundaki eşleşen kayıtları döndürür. bolumler tablosunda eşleşmeyen kayıtlar için NULL değerler döndürülür.
+3. SAĞ KATILIM (RIGHT JOIN)
+RIGHT JOIN (veya RIGHT OUTER JOIN), sağ tablodaki tüm kayıtları ve sol tablodaki eşleşen kayıtları döndürür. Sol tabloda eşleşmeyen kayıtlar için NULL değerler döndürülür.
+Temel Sözdizimi:
+SELECT tablo1.sütun1, tablo2.sütun2, ...
+FROM tablo1
+RIGHT JOIN tablo2 ON tablo1.ortak_sütun = tablo2.ortak_sütun;
+Örnek:
+SELECT ogrenciler.isim, bolumler.bolum_adi
+FROM ogrenciler
+RIGHT JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id;
+Açıklama: bolumler tablosundaki tüm kayıtları ve ogrenciler tablosundaki eşleşen kayıtları döndürür. ogrenciler tablosunda eşleşmeyen kayıtlar için NULL değerler döndürülür.
+4. TAM KATILIM (FULL JOIN)
+FULL JOIN (veya FULL OUTER JOIN), her iki tablodaki tüm kayıtları döndürür. Eşleşmeyen kayıtlar için NULL değerler döndürülür.
+Temel Sözdizimi:
+SELECT tablo1.sütun1, tablo2.sütun2, ...
+FROM tablo1
+FULL JOIN tablo2 ON tablo1.ortak_sütun = tablo2.ortak_sütun;
+Örnek:
+SELECT ogrenciler.isim, bolumler.bolum_adi
+FROM ogrenciler
+FULL JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id;
+Açıklama: Her iki tablodaki tüm kayıtları döndürür. Eşleşmeyen kayıtlar için NULL değerler döndürülür.
+Ekstra Örnekler
+INNER JOIN ile Birden Fazla Tabloyu Birleştirme
+
+Örnek:
+SELECT ogrenciler.isim, bolumler.bolum_adi, fakulte.fakulte_adi
+FROM ogrenciler
+INNER JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id
+INNER JOIN fakulte ON bolumler.fakulte_id = fakulte.fakulte_id;
+Açıklama: ogrenciler, bolumler ve fakulte tablolarını birleştirir ve her üç tabloda da eşleşen kayıtları döndürür.
+LEFT JOIN ile NULL Değerleri Kontrol Etme
+
+Örnek:
+SELECT ogrenciler.isim, bolumler.bolum_adi
+FROM ogrenciler
+LEFT JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id
+WHERE bolumler.bolum_adi IS NULL;
+Açıklama: ogrenciler tablosundaki ve bolumler tablosunda eşleşmeyen kayıtları döndürür. Bu, bolumler tablosunda karşılığı olmayan öğrencileri bulmak için kullanılır.
+RIGHT JOIN ile NULL Değerleri Kontrol Etme
+
+Örnek:
+SELECT ogrenciler.isim, bolumler.bolum_adi
+FROM ogrenciler
+RIGHT JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id
+WHERE ogrenciler.isim IS NULL;
+Açıklama: bolumler tablosundaki ve ogrenciler tablosunda eşleşmeyen kayıtları döndürür. Bu, ogrenciler tablosunda karşılığı olmayan bölümleri bulmak için kullanılır.
+FULL JOIN ile Tüm Kayıtları Döndürme
+
+Örnek:
+SELECT ogrenciler.isim, bolumler.bolum_adi
+FROM ogrenciler
+FULL JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id
+WHERE ogrenciler.isim IS NULL OR bolumler.bolum_adi IS NULL;
+Açıklama: Her iki tablodaki tüm kayıtları döndürür ve eşleşmeyen kayıtları bulur.
+SELF JOIN ile Aynı Tabloyu Birleştirme
+
+Örnek:
+SELECT a.isim AS ogrenci1, b.isim AS ogrenci2
+FROM ogrenciler a, ogrenciler b
+WHERE a.bolum_id = b.bolum_id AND a.isim <> b.isim;
+Açıklama: ogrenciler tablosunu kendi içinde birleştirir ve aynı bölümdeki farklı öğrencileri bulur.
+Okuma Materyalleri
+JOIN İşlemleri
+Ödevler
+Farklı JOIN türlerini kullanarak sorgular yazın.
+Örnek: SELECT ogrenciler.isim, bolumler.bolum_adi FROM ogrenciler INNER JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id;
+Örnek: SELECT ogrenciler.isim, bolumler.bolum_adi FROM ogrenciler LEFT JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id;
+Örnek: SELECT ogrenciler.isim, bolumler.bolum_adi FROM ogrenciler RIGHT JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id;
+Örnek: SELECT ogrenciler.isim, bolumler.bolum_adi FROM ogrenciler FULL JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id;
+Örnek: SELECT ogrenciler.isim, bolumler.bolum_adi, fakulte.fakulte_adi FROM ogrenciler INNER JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id INNER JOIN fakulte ON bolumler.fakulte_id = fakulte.fakulte_id;
+Örnek: `SELECT ogrenciler.isim, bolumler.bolum_adi FROM ogrenciler LEFT JOIN bolumler ON ogrenciler.bolum_id = bolumler.bolum_id WHERE bolumler.bolum

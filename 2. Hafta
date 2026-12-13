@@ -1,0 +1,71 @@
+Veri Seçme (SELECT)
+Konular
+SELECT Komutu
+
+SELECT komutu, veritabanından veri seçmek için kullanılır. Temel sözdizimi:
+SELECT sütun1, sütun2, ... FROM tablo_adi;
+Tüm sütunları seçmek için * kullanılır:
+SELECT * FROM ogrenciler;
+WHERE Şartı
+
+WHERE şartı, belirli bir koşulu karşılayan verileri seçmek için kullanılır. Temel sözdizimi:
+SELECT sütun1, sütun2, ... FROM tablo_adi WHERE koşul;
+Örnek:
+SELECT * FROM ogrenciler WHERE yas > 20;
+ORDER BY ve LIMIT
+
+ORDER BY, sonuçları belirli bir sütuna göre sıralamak için kullanılır. Temel sözdizimi:
+SELECT sütun1, sütun2, ... FROM tablo_adi ORDER BY sütun1 ASC|DESC;
+Örnek:
+SELECT * FROM ogrenciler ORDER BY yas DESC;
+LIMIT, sonuçların sayısını sınırlamak için kullanılır. Temel sözdizimi:
+SELECT sütun1, sütun2, ... FROM tablo_adi LIMIT sayı;
+Örnek:
+SELECT * FROM ogrenciler LIMIT 5;
+Ekstra Örnekler
+Belirli Bir Şartı Karşılayan Verileri Seçme
+
+Örnek:
+SELECT * FROM ogrenciler WHERE isim LIKE 'A%';
+Açıklama: İsmi "A" harfi ile başlayan öğrencileri seçer.
+Belirli Bir Yaş Aralığındaki Öğrencileri Seçme
+
+Örnek:
+SELECT isim, yas FROM ogrenciler WHERE yas BETWEEN 18 AND 22 ORDER BY yas ASC;
+Açıklama: Yaşı 18 ile 22 arasında olan öğrencileri yaşa göre artan sırada seçer.
+Belirli Bir Cinsiyetteki Öğrencileri Seçme ve Sınırlama
+
+Örnek:
+SELECT * FROM ogrenciler WHERE cinsiyet = 'K' LIMIT 10;
+Açıklama: Cinsiyeti "K" olan ilk 10 öğrenciyi seçer.
+Belirli Bir Bölümdeki Öğrencileri Seçme
+
+Örnek:
+SELECT isim, bolum FROM ogrenciler WHERE bolum = 'Bilgisayar Mühendisliği';
+Açıklama: Bölümü "Bilgisayar Mühendisliği" olan öğrencileri seçer.
+Birden Fazla Şartı Karşılayan Verileri Seçme
+
+Örnek:
+SELECT * FROM ogrenciler WHERE yas > 20 AND bolum = 'Elektrik Mühendisliği';
+Açıklama: Yaşı 20'den büyük ve bölümü "Elektrik Mühendisliği" olan öğrencileri seçer.
+Belirli Bir Tarihten Sonra Kayıt Olan Öğrencileri Seçme
+
+Örnek:
+SELECT isim, kayit_tarihi FROM ogrenciler WHERE kayit_tarihi > '2023-01-01';
+Açıklama: 1 Ocak 2023 tarihinden sonra kayıt olan öğrencileri seçer.
+Belirli Bir Not Ortalamasının Üzerindeki Öğrencileri Seçme
+
+Örnek:
+SELECT isim, not_ortalamasi FROM ogrenciler WHERE not_ortalamasi >= 3.0;
+Açıklama: Not ortalaması 3.0 veya daha yüksek olan öğrencileri seçer.
+Okuma Materyalleri
+SELECT Komutu
+Ödevler
+Farklı kriterlere göre veri seçme sorguları yazın.
+Örnek: SELECT * FROM ogrenciler WHERE isim LIKE 'A%';
+Örnek: SELECT isim, yas FROM ogrenciler WHERE yas BETWEEN 18 AND 22 ORDER BY yas ASC;
+Örnek: SELECT * FROM ogrenciler WHERE cinsiyet = 'K' LIMIT 10;
+Örnek: SELECT isim, bolum FROM ogrenciler WHERE bolum = 'Bilgisayar Mühendisliği';
+Örnek: SELECT * FROM ogrenciler WHERE yas > 20 AND bolum = 'Elektrik Mühendisliği';
+Örnek: SELECT isim, kayit_tarihi FROM ogrenciler WHERE kayit_tarihi > '2023-01-01';
+Örnek: SELECT isim, not_ortalamasi FROM ogrenciler WHERE not_ortalamasi >= 3.0;

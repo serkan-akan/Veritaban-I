@@ -1,0 +1,62 @@
+Veri Güncelleme (UPDATE)
+Konular
+1. UPDATE Komutu
+UPDATE komutu, veritabanındaki mevcut veriyi güncellemek için kullanılır. Temel sözdizimi:
+UPDATE tablo_adi SET sütun1 = değer1, sütun2 = değer2, ... WHERE koşul;
+Örnek:
+UPDATE ogrenciler SET yas = 21 WHERE isim = 'Ali';
+Açıklama: ogrenciler tablosunda ismi "Ali" olan öğrencinin yaşını 21 olarak günceller.
+2. WHERE Şartı ile Güncelleme
+WHERE şartı, belirli bir koşulu karşılayan verileri güncellemek için kullanılır. WHERE şartı kullanılmazsa, tablodaki tüm satırlar güncellenir.
+Örnek:
+UPDATE ogrenciler SET bolum = 'Elektrik Mühendisliği' WHERE bolum = 'Makine Mühendisliği';
+Açıklama: ogrenciler tablosunda bölümü "Makine Mühendisliği" olan öğrencilerin bölümünü "Elektrik Mühendisliği" olarak günceller.
+Ekstra Örnekler
+Tek Bir Sütunu Güncelleme
+
+Örnek:
+UPDATE kitaplar SET yayin_yili = 1950 WHERE kitap_adi = '1984';
+Açıklama: kitaplar tablosunda adı "1984" olan kitabın yayın yılını 1950 olarak günceller.
+Birden Fazla Sütunu Güncelleme
+
+Örnek:
+UPDATE ogrenciler SET yas = 22, bolum = 'Bilgisayar Mühendisliği' WHERE isim = 'Ayşe';
+Açıklama: ogrenciler tablosunda ismi "Ayşe" olan öğrencinin yaşını 22 ve bölümünü "Bilgisayar Mühendisliği" olarak günceller.
+Tüm Satırları Güncelleme
+
+Örnek:
+UPDATE ogrenciler SET bolum = 'Genel Mühendislik';
+Açıklama: ogrenciler tablosundaki tüm öğrencilerin bölümünü "Genel Mühendislik" olarak günceller. Dikkat: WHERE şartı kullanılmadığı için tüm satırlar güncellenir.
+Koşullu Güncelleme
+
+Örnek:
+UPDATE ogrenciler SET not_ortalamasi = not_ortalamasi + 0.5 WHERE not_ortalamasi < 3.0;
+Açıklama: ogrenciler tablosunda not ortalaması 3.0'ın altında olan öğrencilerin not ortalamasını 0.5 artırır.
+Birden Fazla Koşul ile Güncelleme
+
+Örnek:
+UPDATE ogrenciler SET bolum = 'Elektrik Mühendisliği' WHERE bolum = 'Makine Mühendisliği' AND yas > 20;
+Açıklama: ogrenciler tablosunda bölümü "Makine Mühendisliği" olan ve yaşı 20'den büyük olan öğrencilerin bölümünü "Elektrik Mühendisliği" olarak günceller.
+NULL Değerleri Güncelleme
+
+Örnek:
+UPDATE ogrenciler SET bolum = 'Belirtilmemiş' WHERE bolum IS NULL;
+Açıklama: ogrenciler tablosunda bölümü NULL olan öğrencilerin bölümünü "Belirtilmemiş" olarak günceller.
+Alt Sorgu ile Güncelleme
+
+Örnek:
+UPDATE ogrenciler SET bolum = (SELECT bolum FROM bolumler WHERE bolum_id = 1) WHERE isim = 'Mehmet';
+Açıklama: ogrenciler tablosunda ismi "Mehmet" olan öğrencinin bölümünü, bolumler tablosunda bolum_id değeri 1 olan bölümle günceller.
+Okuma Materyalleri
+UPDATE Komutu
+Ödevler
+Farklı kriterlere göre veri güncelleme sorguları yazın.
+Örnek: UPDATE ogrenciler SET yas = 21 WHERE isim = 'Ali';
+Örnek: UPDATE ogrenciler SET bolum = 'Elektrik Mühendisliği' WHERE bolum = 'Makine Mühendisliği';
+Örnek: UPDATE kitaplar SET yayin_yili = 1950 WHERE kitap_adi = '1984';
+Örnek: UPDATE ogrenciler SET yas = 22, bolum = 'Bilgisayar Mühendisliği' WHERE isim = 'Ayşe';
+Örnek: UPDATE ogrenciler SET bolum = 'Genel Mühendislik';
+Örnek: UPDATE ogrenciler SET not_ortalamasi = not_ortalamasi + 0.5 WHERE not_ortalamasi < 3.0;
+Örnek: UPDATE ogrenciler SET bolum = 'Elektrik Mühendisliği' WHERE bolum = 'Makine Mühendisliği' AND yas > 20;
+Örnek: UPDATE ogrenciler SET bolum = 'Belirtilmemiş' WHERE bolum IS NULL;
+Örnek: UPDATE ogrenciler SET bolum = (SELECT bolum FROM bolumler WHERE bolum_id = 1) WHERE isim = 'Mehmet';

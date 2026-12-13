@@ -1,0 +1,88 @@
+Saklı Yordamlar (Stored Procedures)
+Saklı yordamlar, SQL'de tekrar kullanılabilir kod blokları oluşturmanızı sağlar. Bu yordamlar, veritabanı işlemlerini otomatikleştirir ve performansı artırır.
+
+Saklı Yordamlar Nedir?
+Saklı yordamlar, belirli bir görevi yerine getirmek için yazılmış SQL kod bloklarıdır. Bu yordamlar, veritabanı üzerinde daha verimli ve güvenli işlemler yapmanızı sağlar. Saklı yordamlar, bir kez oluşturulduktan sonra tekrar tekrar kullanılabilir.
+
+Saklı Yordamlar Oluşturma ve Kullanma
+Saklı yordamlar, CREATE PROCEDURE ifadesi ile oluşturulur ve EXEC ifadesi ile çalıştırılır. Saklı yordamlar, parametreler alabilir ve bu parametreler ile dinamik işlemler gerçekleştirebilir.
+
+Örnekler
+Saklı Yordam Oluşturma
+CREATE PROCEDURE OgrenciEkle
+    @OgrenciAdi NVARCHAR(50),
+    @BolumID INT,
+    @NotOrtalamasi DECIMAL(5,2)
+AS
+BEGIN
+    INSERT INTO Ogrenciler (OgrenciAdi, BolumID, NotOrtalamasi)
+    VALUES (@OgrenciAdi, @BolumID, @NotOrtalamasi);
+END;
+Bu örnekte, OgrenciEkle adında bir saklı yordam oluşturuyoruz. Bu yordam, Ogrenciler tablosuna yeni bir öğrenci eklemek için kullanılır. Yordam, OgrenciAdi, BolumID ve NotOrtalamasi parametrelerini alır ve bu değerleri tabloya ekler.
+
+Saklı Yordam Kullanma
+EXEC OgrenciEkle 'Ahmet Yılmaz', 1, 85.5;
+Bu sorgu, OgrenciEkle saklı yordamını çalıştırır ve Ogrenciler tablosuna 'Ahmet Yılmaz' adında, BolumID 1 olan ve NotOrtalamasi 85.5 olan bir öğrenci ekler.
+
+Detaylı Ders Notları
+Saklı Yordamlar Nedir?
+
+Saklı yordamlar, belirli bir görevi yerine getirmek için yazılmış SQL kod bloklarıdır.
+Veritabanı işlemlerini otomatikleştirir ve performansı artırır.
+Bir kez oluşturulduktan sonra tekrar tekrar kullanılabilir.
+Saklı Yordamlar Oluşturma
+
+Saklı yordamlar, CREATE PROCEDURE ifadesi ile oluşturulur.
+Örnek:
+CREATE PROCEDURE OgrenciEkle
+    @OgrenciAdi NVARCHAR(50),
+    @BolumID INT,
+    @NotOrtalamasi DECIMAL(5,2)
+AS
+BEGIN
+    INSERT INTO Ogrenciler (OgrenciAdi, BolumID, NotOrtalamasi)
+    VALUES (@OgrenciAdi, @BolumID, @NotOrtalamasi);
+END;
+Saklı Yordamlar Kullanma
+
+Saklı yordamlar, EXEC ifadesi ile çalıştırılır.
+Örnek:
+EXEC OgrenciEkle 'Ahmet Yılmaz', 1, 85.5;
+Saklı Yordamların Avantajları
+
+Kod tekrarını azaltır.
+Veritabanı işlemlerini hızlandırır.
+Güvenliği artırır.
+Yönetimi kolaylaştırır.
+Saklı Yordamlar ile İlgili Örnekler
+
+Örnek 1: Öğrenci eklemek için bir saklı yordam oluşturma.
+
+CREATE PROCEDURE OgrenciEkle
+    @OgrenciAdi NVARCHAR(50),
+    @BolumID INT,
+    @NotOrtalamasi DECIMAL(5,2)
+AS
+BEGIN
+    INSERT INTO Ogrenciler (OgrenciAdi, BolumID, NotOrtalamasi)
+    VALUES (@OgrenciAdi, @BolumID, @NotOrtalamasi);
+END;
+Örnek 2: Öğrenci eklemek için saklı yordamı kullanma.
+
+EXEC OgrenciEkle 'Ahmet Yılmaz', 1, 85.5;
+Örnek 3: Öğrenci bilgilerini güncellemek için bir saklı yordam oluşturma.
+
+CREATE PROCEDURE OgrenciGuncelle
+    @OgrenciID INT,
+    @OgrenciAdi NVARCHAR(50),
+    @BolumID INT,
+    @NotOrtalamasi DECIMAL(5,2)
+AS
+BEGIN
+    UPDATE Ogrenciler
+    SET OgrenciAdi = @OgrenciAdi, BolumID = @BolumID, NotOrtalamasi = @NotOrtalamasi
+    WHERE OgrenciID = @OgrenciID;
+END;
+Örnek 4: Öğrenci bilgilerini güncellemek için saklı yordamı kullanma.
+
+EXEC OgrenciGuncelle 1, 'Mehmet Demir', 2, 90.0;
